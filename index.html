@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#172b4d">
+  <meta name="description" content="Личный прайс-лист строительных материалов">
+  <title>СтройПрайс</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="authScreen" class="auth-screen">
+    <form id="authForm" class="auth-card">
+      <div class="logo-mark">СП</div>
+      <h1>СтройПрайс</h1>
+      <p class="muted">Личный справочник строительных материалов</p>
+      <label>Email<input id="email" type="email" autocomplete="username" required placeholder="you@example.com"></label>
+      <label>Пароль<input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Не менее 6 символов"></label>
+      <button class="btn primary full" id="authSubmit" type="submit">Войти</button>
+      <button class="link-btn" id="signupBtn" type="button">Создать аккаунт</button>
+      <p class="auth-note" id="authMessage">Один аккаунт используйте на телефоне и ноутбуке.</p>
+    </form>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="logo-mark small">СП</div><div><b>СтройПрайс</b><small>Мой прайс-лист</small></div></div>
+      <div class="side-heading"><span>КАТЕГОРИИ</span><button class="plus-btn" id="addCategorySide" aria-label="Добавить категорию">+</button></div>
+      <nav id="categoryList" class="category-list"></nav>
+      <div class="sidebar-bottom"><span id="connectionState">Подключение…</span><button class="link-btn" id="logoutBtn">Выйти</button></div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+    <main class="main">
+      <header class="topbar">
+        <div class="heading-wrap">
+          <button class="menu-btn" id="menuBtn" aria-label="Открыть категории">☰</button>
+          <div><h2 id="currentTitle">Все материалы</h2><p id="currentSubtitle">Ваши материалы и цены в одном месте</p></div>
+        </div>
+        <div class="top-actions">
+          <button class="btn secondary" id="addCategoryTop">+ Категория</button>
+          <button class="btn primary" id="addMaterialBtn">+ Материал</button>
+        </div>
+      </header>
+      <div class="toolbar"><input id="search" type="search" placeholder="Поиск материала…" autocomplete="off"><span id="materialCount"></span></div>
+      <section id="materials" class="materials"></section>
+      <footer>Изменения синхронизируются между устройствами через интернет.</footer>
+    </main>
+  </div>
+
+  <dialog id="editorDialog">
+    <form id="editorForm" class="dialog-form">
+      <div class="dialog-head"><h3 id="dialogTitle">Новый материал</h3><button type="button" class="close-btn" id="closeDialog">×</button></div>
+      <div id="materialFields">
+        <label>Название материала<input id="materialName" maxlength="140" required placeholder="Например, Арматура 12 мм"></label>
+        <div class="two-fields">
+          <label>Себестоимость<input id="costPrice" maxlength="40" required placeholder="Например, 2500"></label>
+          <label>Цена продажи<input id="salePrice" maxlength="40" required placeholder="Например, 3200"></label>
+        </div>
+        <label>Единица / уточнение <span class="optional">(необязательно)</span><input id="unit" maxlength="50" placeholder="Например, за м, за см, за мм, за штуку"></label>
+      </div>
+      <div id="categoryFields" class="hidden"><label>Название категории<input id="categoryName" maxlength="80" required placeholder="Например, Металл"></label></div>
+      <div class="dialog-actions"><button type="button" class="btn secondary" id="cancelDialog">Отмена</button><button type="submit" class="btn primary">Сохранить</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/config.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
